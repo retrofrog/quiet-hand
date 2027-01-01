@@ -56,7 +56,7 @@ const ui = {
   async adegan(l, teks, siapa) {
     bersih(); hud(); pasang(l, siapa);
     for (const b of teks.trim().split('\n').map(b => b.trim()).filter(Boolean)) {
-      const m = b.match(/^(Noah|Bu Hale|Claire|Toby|Marcus|Ivy|Adrian|Vivian|Owen|Chloe)(?:\[(\w+)\])?: (.*)$/);
+      const m = b.match(/^(Noah|Bu Hale|Claire|Toby|Marcus|Ivy|Adrian|Vivian|Owen|Chloe|Crane)(?:\[(\w+)\])?: (.*)$/);
       if (m) { if (m[1] !== 'Noah' || siapa === 'Noah') { siapa = m[1]; pasang(l, siapa, m[2]); } await ucap(m[1], m[3]); }
       else if (b.startsWith('* ')) await ucap('', b.slice(2), true); else await ucap('', b);
     }
@@ -64,6 +64,7 @@ const ui = {
   pilih(opsi, kembali) {
     return new Promise(r => {
       panel.replaceChildren(); kotak.classList.add('ringkas'); if (kotak.hidden) panel.classList.add('akhir-bawah');
+      if (Math.random() < .5) opsi = [...opsi].reverse();
       opsi.forEach((o, i) => {
         const b = tombol('', 'opsi', () => { Suara.main('pilih'); panel.replaceChildren(); kotak.classList.remove('ringkas'); r(o.id); }); b.dataset.k = i + 1;
         b.append(o.t, Object.assign(el('span', 'batin'), { textContent: o.b }));
@@ -76,7 +77,7 @@ const ui = {
   },
   async efek(a) {
     hud(); if (!a.length) return; const e = $('#efek'); e.replaceChildren();
-    const jenis = t => /^Bukti/.test(t) ? 'bukti' : /^Kecurigaan \+|: kalah|tahu bahwa ketuamu/.test(t) ? 'awas' : '';
+    const jenis = t => /^Petunjuk/.test(t) ? 'bukti' : /^Kecurigaan \+|: kalah|tahu bahwa ketuamu/.test(t) ? 'awas' : '';
     Suara.main(a.some(t => jenis(t) === 'bukti') ? 'bukti' : a.some(t => jenis(t) && !/\+5$/.test(t)) ? 'curiga' : 'baik');
     for (const t of a) { const s = el('span', jenis(t)); s.textContent = t; e.append(s); setTimeout(() => s.remove(), 3600); }
   },
@@ -93,8 +94,8 @@ const ui = {
   tebak(G) {
     return new Promise(r => {
       bersih(); pasang('api'); const d = el('div', 'empat');
-      LAWAN.forEach(n => { const b = kartu(n, '', () => { Suara.main('bukti'); lembar.replaceChildren(); r(); }, G.tanda[n] ? 'coret' : ''); b.disabled = !!G.tanda[n]; d.append(b); });
-      selembar(el('h2', '', 'Siapa ketua Kelas Satu?'), el('p', '', 'Ketuk nama yang belum dicoret.'), d);
+      LAWAN.forEach(n => { const b = kartu(n, '', null, G.tanda[n] ? 'coret' : ''); b.disabled = true; d.append(b); });
+      selembar(el('h2', '', 'Keempat nama sudah tercoret'), d, daftarCatatan(G), tombol('Ada yang tidak beres', 'tombol', () => { Suara.main('curiga'); lembar.replaceChildren(); r(); }));
     });
   },
   hasil(baris, menang) { return new Promise(r => { bersih(); selembar(el('h2', '', 'Hasil Ujian Khusus'), daftarTantangan(baris), el('p', '', menang >= PERLU ? `Kelas Empat memenangi ${menang} dari 3 tantangan. Semua murid selamat.` : `Kelas Empat memenangi ${menang} dari 3 tantangan. Itu belum cukup.`), tombol('Lanjutkan', 'tombol', r)); }); },
@@ -113,7 +114,7 @@ function daftarCatatan(G) { return G.catatan.length ? el('ul', 'daftar', G.catat
 function bukaDialog(judul, ...isi) { const k = el('div', 'kepala'); k.append(el('h2', '', judul), tombol('Tutup', 'tipis', () => dialog.close())); dialog.replaceChildren(k, ...isi); if (!dialog.open) dialog.showModal(); dialog.scrollTop = 0; }
 dialog.addEventListener('click', e => { if (e.target === dialog) { const k = dialog.getBoundingClientRect(); if (e.clientX < k.left || e.clientX > k.right || e.clientY < k.top || e.clientY > k.bottom) dialog.close(); } });
 const tombolSuara = () => { const t = () => `Suara: ${Suara.nyala ? 'nyala' : 'mati'}`, b = tombol(t(), 'tipis', () => { Suara.ubah(); b.textContent = t(); }); return b; };
-$('#meter').onclick = () => G && bukaDialog('Kecurigaan', el('p', '', 'Jika batang ini penuh, Adrian akan mengetahui siapa Noah sebenarnya.'));
+$('#meter').onclick = () => G && bukaDialog('Kecurigaan', el('p', '', 'Jika batang ini penuh, orang-orang yang mencari Noah akan menemukannya.'));
 $('#buka-catatan').onclick = () => {
   if (!G) return; if (['prolog', 'umum'].includes(G.fase)) return bukaDialog('Catatan', el('p', '', 'Belum ada catatan. Ujian khusus belum dimulai.'));
   const d = el('div', 'empat'); LAWAN.forEach(n => { const b = kartu(n, '', null, G.tanda[n] ? 'coret' : ''); b.disabled = true; b.classList.add('lihat'); d.append(b); });
@@ -130,7 +131,7 @@ $('#buka-menu').onclick = () => {
 function judul() {
   const s = baca('simpanan'), a = baca('akhir') || [], j = $('#judul'), d = el('div', 'isi', `${LIMAPULUH}<h1>Quiet Hand</h1><p>Kamu bisa menjawab semua soal, tetapi tidak ada yang boleh tahu. Selamatkan kelasmu dari belakang layar.</p>`), t = el('div', 'baris');
   const mulai = g => { G = g; log = []; j.hidden = true; j.replaceChildren(); jalankan(ui, G); };
-  if (s?.versi === 3) t.append(tombol('Lanjutkan', 'tombol', () => mulai(s)), tombol('Mulai dari awal', 'tipis', () => bukaDialog('Mulai dari awal?', el('p', '', 'Permainan yang tersimpan akan dihapus.'), tombol('Hapus dan mulai', 'tombol', () => { dialog.close(); mulai(baru()); }))));
+  if (s?.versi === 4) t.append(tombol('Lanjutkan', 'tombol', () => mulai(s)), tombol('Mulai dari awal', 'tipis', () => bukaDialog('Mulai dari awal?', el('p', '', 'Permainan yang tersimpan akan dihapus.'), tombol('Hapus dan mulai', 'tombol', () => { dialog.close(); mulai(baru()); }))));
   else t.append(tombol('Mulai bermain', 'tombol', () => mulai(baru())));
   if (a.length) t.append(tombol(`Akhir cerita ${a.length}/${Object.keys(AKHIR).length}`, 'tipis', () => bukaDialog('Akhir Cerita', ...Object.entries(AKHIR).map(([k, x]) => el('div', 'akhiran', a.includes(k) ? `<strong>${x.judul}</strong><small>${x.petunjuk}</small>` : '<strong>Belum ditemukan</strong>')))));
   t.append(tombolSuara()); d.append(t); j.innerHTML = LATAR('fajar') + potret('Noah'); j.append(d); Suara.latar('fajar');

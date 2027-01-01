@@ -161,14 +161,14 @@ dialog { margin: auto; padding: 24px 28px; border: 0; border-radius: 12px; width
 <div id="efek" role="status"></div>
 <section id="judul"></section>
 <dialog id="dialog"></dialog>
-<script src="naskah.js?v=f8669bd676"></script>
-<script src="suara.js?v=f8669bd676"></script>
-<script src="tokoh.js?v=f8669bd676"></script>
-<script src="latar.js?v=f8669bd676"></script>
-<script src="game.js?v=f8669bd676"></script>
+<script src="naskah.js?v=ea478f3b19"></script>
+<script src="suara.js?v=ea478f3b19"></script>
+<script src="tokoh.js?v=ea478f3b19"></script>
+<script src="latar.js?v=ea478f3b19"></script>
+<script src="game.js?v=ea478f3b19"></script>
 <script>
 /* Memuat versi terbaru jika halaman judul masih terbuka. Permainan yang sedang berjalan tidak diganggu. */
-const VERSI = 'f8669bd676';
+const VERSI = 'ea478f3b19';
 const cekVersi = () => { if (!VERSI || location.hostname === 'localhost' || document.getElementById('judul').hidden) return; fetch('index.html?cek=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const v = (t.match(/const VERSI = '(\w+)'/) || [])[1], u = new URL(location.href); if (!v || v === VERSI || u.searchParams.get('v') === v || document.getElementById('judul').hidden) return; u.searchParams.set('v', v); location.replace(u); }).catch(() => {}); };
 cekVersi(); document.addEventListener('visibilitychange', () => { if (!document.hidden) cekVersi(); });
 </script>
