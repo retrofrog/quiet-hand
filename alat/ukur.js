@@ -1,6 +1,6 @@
-/* node alat/ukur.js ALAMAT [perlambatan] : mengukur kelancaran level uji coba di Chrome tanpa layar, sekitar 25 detik. */
+/* node alat/ukur.js ALAMAT [perlambatan] : mengukur kelancaran game di Chrome tanpa layar, sekitar 25 detik. */
 const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
-const url = process.argv[2] || 'http://localhost:5184/uji-coba/', lambat = +(process.argv[3] || 4), port = 9300 + Math.floor(Math.random() * 500), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ukur-'));
+const url = process.argv[2] || 'http://localhost:5184/', lambat = +(process.argv[3] || 4), port = 9300 + Math.floor(Math.random() * 500), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ukur-'));
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const c = spawn(exe, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--window-size=412,915', 'about:blank'], { stdio: 'ignore' }), w = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
