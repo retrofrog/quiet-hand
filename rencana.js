@@ -7,7 +7,7 @@ const SIFAT = {
   Noah: 'Ini aku. Kalau aku bergerak, semua orang akan melihat. Jadi, orang lain yang harus bergerak.',
   Ivy: 'Dia melihat semuanya, tetapi tidak pernah mengatakan apa-apa.',
   Claire: 'Dia mematuhi apa pun yang tampak seperti pengumuman resmi.',
-  Toby: 'Dia tidak pernah bisa diam lebih dari satu menit.',
+  Toby: 'Dia sudah menahan diri selama dua puluh jam. Menurut perhitunganku, dia tidak akan tahan lebih lama.',
   Marcus: 'Dia langsung berteriak kalau dikagetkan. Namun, dia menuruti pesan dari teman.',
   Vivian: 'Dia selalu mencari siapa yang salah.',
   Adrian: 'Kelasnya hanya tenang kalau dia berbicara. Dia juga menyimpan setiap bukti.',
@@ -81,7 +81,7 @@ const SIFAT_LELANG = {
   Noah: 'Kalau aku sendiri yang menawar, semua orang akan mengingat wajahku.',
   Ivy: 'Dia sudah membaca label kecil itu. Dia tidak akan mengatakannya kepada siapa pun.',
   Claire: 'Dia tidak bisa berpura-pura. Apa pun yang dia rasakan akan terlihat di wajahnya.',
-  Toby: 'Apa pun yang kukatakan kepadanya akan sampai ke dua puluh orang sebelum makan siang. Namun, sejak Ujian Diam, aku tidak bisa lagi meramalkan tindakannya.',
+  Toby: 'Apa pun yang kukatakan kepadanya akan sampai ke dua puluh orang sebelum makan siang. Namun, kalau dia harus memutuskan sendiri, aku tidak bisa lagi meramalkan tindakannya.',
   Marcus: 'Dia mau membantu siapa pun yang memintanya. Dia tidak pernah bertanya untuk apa.',
   Vivian: 'Dia memegang koin kelasnya. Dia suka menaikkan harga barang yang diinginkan orang lain.',
   Adrian: 'Dia tidak membaca barang. Dia membaca wajah orang yang menginginkan barang itu.',
@@ -182,7 +182,7 @@ function susunBendera(pilih) {
     R.push(['jujur', 'Jujur', 1], ['Toby', 'Toby menyampaikannya'], ['Adrian', 'Adrian tidak percaya']); jejak.push('Toby tahu bahwa aku memakainya sebagai corong.');
     if (terkunci) { L.push(['B', 'Tunggu. Pintu mereka terkunci. Tidak ada orang yang mengunci pintu demi sebuah kebohongan.']); gagal = 'Pintu yang terkunci membuat Adrian percaya kepada pesan itu.'; } else lewati = tempat; turun();
   } else if (p.bohong) {
-    L.push(['p', 'Noah', 'tunjuk'], ['n', 'Aku memberi tahu Toby bahwa bendera itu ada di jendela tangga. Itu bohong.'], ['p', 'Noah', '']); if (!p.bangku) L.push(['n', 'Toby tahu bahwa itu bohong, karena dia melihat sendiri tempat bendera itu. Dia tetap menyampaikannya.']); naik(); L.push(['U', 'Toby', 'Adrian! Aku membawa kabar.'], ['u', 'Toby', 'Bendera kami ada di jendela tangga.'], ['B', 'Pesan dari Noah pasti jebakan. Lewati jendela itu dan periksa semua tempat lain.']); turun();
+    L.push(['p', 'Noah', 'tunjuk'], ['n', 'Aku memberi tahu Toby bahwa bendera itu ada di jendela tangga. Itu bohong.'], ['p', 'Noah', '']); if (p.percaya) L.push(['n', 'Aku tidak bisa menceritakan semuanya sambil berbohong. Yang sampai ke telinga Toby hanya kebohongannya.']); if (!p.bangku) L.push(['n', 'Toby tahu bahwa itu bohong, karena dia melihat sendiri tempat bendera itu. Dia tetap menyampaikannya.']); naik(); L.push(['U', 'Toby', 'Adrian! Aku membawa kabar.'], ['u', 'Toby', 'Bendera kami ada di jendela tangga.'], ['B', 'Pesan dari Noah pasti jebakan. Lewati jendela itu dan periksa semua tempat lain.']); turun();
     lewati = 'jendela'; R.push(['bohong', 'Bohong', 1], ['Toby', 'Toby menyampaikannya'], ['Adrian', 'Adrian melewati jendela']); gagal = 'Adrian memang tidak percaya, tetapi dia memeriksa semua tempat yang lain.'; jejak.push('Toby tahu bahwa aku membohonginya.');
   } else if (!p.bangku) {
     L.push(['n', 'Toby melihat sendiri tempat bendera itu. Sebelum lonceng berbunyi, Adrian sudah tahu.'], ['B', 'Pesan ini tidak berasal dari Noah. Berarti, pesan ini benar.']); R.push(['Toby', 'Toby menjualnya'], ['Adrian', 'Adrian percaya']); gagal = 'Toby menjual tempat itu, dan Adrian memercayainya.';
@@ -266,7 +266,7 @@ function susunMahkota(pilih) {
     else { L.push(['S', 1, 1], ['e', 'Adrian', 'senang'], ['n', 'Adrian menunggu sampai putaran terakhir, lalu naik ke puncak dalam satu langkah.']); gagal = 'Adrian yang mendapat permintaan itu. Dia meminta berkas pendaftaran seorang murid Kelas Empat.'; }
     R.push(['mahkota', 'Mahkota untuk Kelas Dua'], ['Adrian', 'Adrian menunggu']);
   }
-  return { langkah: L, rantai: R, jejak, korban, gagal, catatan: 'Hari ke-204, tahun ketiga. Dia menjatuhkan Adrian Vale tanpa bertanya satu kali pun.', retak: [] };
+  return { langkah: L, rantai: R, jejak, korban, gagal, catatan: 'Hari ke-204, tahun ketiga. Dia menjatuhkan Adrian Vale tanpa bertanya kepada Adrian satu kali pun.', retak: [] };
 }
 
 const ATURAN = {

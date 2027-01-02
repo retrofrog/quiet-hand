@@ -16,7 +16,7 @@ const TATA = {
   },
   mahkota: {
     ket: { 1: 'urutan', 4: 'urutan' }, papan: (k, v) => `Ke-${v}`, turus: () => null, skor: P => `Urutan ke-${P[4]}`, waktu: () => null, sorak: 'Kelas Empat menang. Tidak ada yang bersorak.',
-    heran: () => ['Sebelum putaran terakhir, Toby mengetuk meja: tiga ketukan, lalu satu. Aku pura-pura tidak mendengarnya.', 'Aku sudah memutuskan'],
+    heran: () => ['Sebelum putaran terakhir, Toby mengetuk meja: tiga ketukan, lalu satu. Aku berpura-pura tidak mendengarnya.', 'Aku sudah memutuskan'],
   },
 };
 const SEGEL = ['Menang', 'Tanpa jejak', 'Tanpa korban'];

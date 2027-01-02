@@ -65,14 +65,14 @@ function bacaOrang(nama, catatan, petunjuk) {
 /* Hasil sebuah level masuk ke simpanan: segel terbaik, orang yang retak, dan catatan Toby. */
 function terapkan(id, H) {
   const n = H.segel.reduce((a, b) => a + b, 0), l = S.lv[id] ||= { n: 0 }; l.n = Math.max(l.n, n); l.ids = H.ids; l.buta = H.R.buta ? 1 : 0; l.korban = H.R.korban.length; l.jejak = H.R.jejak;
-  for (const x of H.R.retak || []) S.retak[x] = (S.retak[x] || 0) + 1; catat(id, H.R.catatan, H.R.hangat, true); simpan(); return n;
+  l.retak = H.R.retak || []; const semua = Object.values(S.lv); if (semua.every(x => x.retak)) { S.retak = {}; for (const v of semua) for (const x of v.retak) S.retak[x] = (S.retak[x] || 0) + 1; } else for (const x of l.retak) S.retak[x] = (S.retak[x] || 0) + 1; catat(id, H.R.catatan, H.R.hangat, true); simpan(); return n;
 }
 
 /* ---------- kamar asrama: tempat bebas di antara chapter ---------- */
 const OBROLAN = {
   3: [[['Toby', 'Kambing bisa mengenali wajah orang. Ayahku yang mengatakannya. Dia dokter hewan.', 'senang']], 'Ayahnya peternak, pembuat roti, dan sekarang dokter hewan.'],
   4: [[['Toby', 'Aku bertahan dua puluh empat jam tanpa berbicara! Bibiku tidak akan percaya.', 'senang'], ['Toby', 'Tadi kamu tertawa. Aku melihatnya. Lamanya dua detik, bukan?', 'senang']], 'Aku tidak menjawab.'],
-  5: [[['Toby', 'Aku masih memikirkan kertas kosong itu. Kalau boleh diisi apa saja, aku akan menggambar kambing.', 'senang']], 'Dia tidak bertanya mengapa aku tahu tentang kertas itu.'],
+  5: [[['Toby', 'Aku masih memikirkan kertas kosong itu. Kalau boleh diisi apa saja, aku akan menggambar kambing.', 'senang']], 'Hampir tidak ada yang mendengarkan aturan terakhir itu. Ternyata, Toby mendengarkannya.'],
   6: [[['Toby', 'Tadi kamu melewati teka-teki itu begitu saja. Itu bagus. Teka-teki membuat orang lupa makan.', 'senang']], 'Jarinya mengetuk pegangan tangga tepat ketika aku membaca baris keempat. Itu pasti kebetulan.'],
   8: [[['Toby', 'Bangku Marcus masih kosong. Kemarin aku menaruh rotiku di sana. Aku tahu itu bodoh.', 'sedih']], 'Aku tidak mengatakan apa-apa. Aku juga tidak memindahkan roti itu.'],
   9: [[['Toby', 'Aku tidak akan menjual apa pun lagi, kecuali kalau kamu yang menyuruhku.', 'sedih']], 'Dia mengatakannya seperti lelucon. Matanya tidak ikut tertawa.'],
@@ -91,7 +91,7 @@ function hub() {
     const bT = tombol('<i>?</i>', 'baca', kerja(async () => { bT.replaceChildren(); const o = OBROLAN[S.bab]; if (o && !obrol) { for (const b of o[0]) await bicara(...b); await pikir(o[1]); } else await bicara('Toby', LAIN[(S.obrol++) % LAIN.length], 'senang'); obrol++; wajah('Toby'); simpan(); })); bT.style.cssText = 'left:725px;top:580px;width:130px;height:300px'; bT.setAttribute('aria-label', 'Toby'); S0.append(bT);
     (async () => { while (hidup) { const g = await dengar(area, { sunyi: 1100 }); if (!hidup || !g?.length) continue; await kerja(async () => { const k = g.join();
       if (k === '1,2,1') { tulis(''); await jeda(1300); await pola([2], ' ', .05); sembunyiPola(); [392, 494, 440].forEach((f, i) => bunyi(f, .5, .09, 'sine', i * .3)); await pikir('Hanya ada dua ketukan, lalu berhenti. Di seberang kamar, radio Toby tiba-tiba mengeras.', 'Pasti pipa air.'); if (!S.pilih.tanya) { S.pilih.tanya = 1; catat('tanya', 'Dia pernah mengetuk dinding lebih dahulu: "Kamu di sana?" Dia masih ingat.', 1); } }
-      else if (k === '2,2') await pikir('Jariku bergerak sebelum aku sadar. Tidak ada yang bertanya, jadi tidak ada yang perlu dijawab.');
+      else if (k === '2,2') await pikir('Jariku bergerak sebelum aku sadar. Ketukannya terlalu pelan untuk didengar siapa pun. Aku memastikannya.');
       else await pikir('Tidak terjadi apa-apa. Ini hanya dinding.'); })(); } })();
     const ketuk = () => setTimeout(async () => { if (!hidup) return; if (!sibuk && tutup.hidden) { await pola(POLA.sana, '', .04); sembunyiPola(); } ketuk(); }, 15000); ketuk();
   });

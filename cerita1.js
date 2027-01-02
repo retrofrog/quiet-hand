@@ -19,7 +19,7 @@ async function bab1() {
   await pikir('Suatu malam aku mengetuk: "Aku ingin tahu rasa roti yang masih hangat."');
   await narasi('Selama enam tahun, setiap malam, ada satu orang di dunia ini yang menungguku mengetuk.', 'Lalu, yang tersisa tinggal kami berdua.');
   D.querySelector('#layar').style.opacity = 1; bunyi(880, .3, .06, 'sine');
-  await narasi('Ujian terakhir berlangsung selama satu menit. Ada satu pertanyaan di layar selku, dan pertanyaan yang sama di layar Tujuh.', 'Ujian itu menentukan siapa yang akan keluar.');
+  await narasi('Ujian terakhir hanya berisi satu pertanyaan. Pertanyaan yang sama muncul di layar selku dan di layar Tujuh.', 'Ujian itu menentukan siapa yang akan keluar.');
   tulis(''); await pola([2, 1, 3, 1, 2], ' '); await narasi('Tujuh mengetuk sesuatu dengan cepat.'); await mintaKetuk(POLA.sini, 'Jawab dia.'); sembunyiPola(); S.pilih.janji = 1;
   await narasi('Lalu, aku menjawab pertanyaan di layar.', 'Tujuh salah menjawab.'); D.querySelector('#layar').style.opacity = 0; D.querySelector('#pintu').style.opacity = 1; gaduh(.5, .25, 300);
   await narasi('Pintuku terbuka. Tidak ada yang bisa kulakukan untuknya.');
@@ -40,7 +40,7 @@ const CATATAN_NOAH = {
 };
 async function bab2() {
   await kartuBab('Tahun Pertama', 'Bersembunyi'); mode('Chapter 2: Nilai Tengah'); await kelas('ujian', 'cerita'); angkat('Noah'); await kartuBab('Chapter 2', 'Nilai Tengah');
-  await narasi('Lima bulan kemudian, Direktur membawaku ke kota untuk diperlihatkan kepada para pembeli. Aku melarikan diri di lampu merah.', 'Tujuanku Akademi Wexley. Temboknya tinggi, dan selama tiga tahun muridnya tidak boleh keluar, menelepon, atau dikunjungi.', 'Siapa pun yang lulus mendapat identitas baru. Sesudah itu, Ruang Sunyi akan kehilangan aku untuk selamanya.', 'Hanya ada satu bahaya. Murid yang dikeluarkan akan diantar sampai ke gerbang, dan di luar gerbang itu ada mobil putih yang tidak pernah pergi.', 'Mereka tahu bahwa aku ada di balik tembok ini, tetapi mereka tidak bisa masuk. Selama aku tidak menonjol, tidak ada orang yang punya alasan untuk menyingkirkanku.');
+  await narasi('Lima bulan kemudian, Direktur membawaku ke kota untuk diperlihatkan kepada para pembeli. Aku melarikan diri di lampu merah.', 'Tujuanku Akademi Wexley. Aku mengenal sekolah itu dari sebuah kartu ujian. Wexley menerima siapa pun yang lulus ujian masuk, tanpa bertanya dari mana asalnya.', 'Temboknya tinggi, dan selama tiga tahun muridnya tidak boleh keluar, menelepon, atau dikunjungi.', 'Siapa pun yang lulus mendapat identitas baru yang dilindungi hukum. Sesudah itu, Ruang Sunyi tidak akan pernah bisa menemukanku lagi.', 'Hanya ada satu bahaya. Murid yang dikeluarkan akan diantar sampai ke gerbang, dan di luar gerbang itu ada mobil putih yang tidak pernah pergi.', 'Mereka tahu bahwa aku ada di balik tembok ini, tetapi mereka tidak bisa masuk. Selama aku tidak menonjol, tidak ada orang yang punya alasan untuk menyingkirkanku.');
   await pikir('Rencanaku sederhana. Jangan menang, jangan kalah, jangan diingat siapa pun.');
   await narasi('Di formulir pendaftaran, aku menulis nama yang kulihat di truk roti pagi itu: Noah.', 'Nilai ujian masukku tepat lima puluh. Aku ditempatkan di Kelas Empat, kelas yang selalu kalah.');
   await kamar({ Toby: 610, Noah: 110 }, 'cerita');
@@ -62,7 +62,7 @@ async function bab2() {
   else { await narasi('Aku memakannya sampai habis. Toby menungguku mengatakan sesuatu, lalu tertawa sendiri.'); catat('roti', 'Hari ke-2. Dia memakan roti itu tanpa berkata apa-apa.', 0, true); }
   await kelas('ujian'); kamera(378, 800, 1.1);
   await narasi('Aku mempelajari kelasku seperti mempelajari sebuah ujian.'); await bacaOrang(['Claire', 'Marcus', 'Ivy', 'Toby'], CATATAN_NOAH, 'Ketuk setiap temanku untuk membaca sifatnya.');
-  await pikir('Aku menutup berkas itu. Lama sekali aku tidak membukanya lagi.');
+  await pikir('Aku menutup berkas Toby paling cepat. Lama sekali aku tidak membukanya lagi.');
 }
 
 /* ---------- Chapter 3: Ujian Diam ---------- */
@@ -72,7 +72,7 @@ async function bab3() {
   kamera(412, 225, 1.5); await narasi('Ujian pertama kami bernama Ujian Diam. Selama dua puluh empat jam, setiap kata yang diucapkan mengurangi satu poin dari kelas pembicaranya.');
   kamera(300, 350, 1.72); await narasi('Lawan kami adalah Kelas Satu, yang dipimpin oleh Adrian Vale.', 'Dia tidak pernah meninggikan suara, karena semua orang selalu diam ketika dia berbicara.');
   await bicara('Claire', 'Kita pasti kalah.', 'sedih'); kamera(378, 800, 1.1); for (const n of ['Claire', 'Marcus', 'Ivy']) wajah(n, 'marah'); await narasi('Semua orang menatap Toby.'); await bicara('Toby', 'Mengapa kalian melihatku?', 'kaget');
-  [784, 784, 784].forEach((f, i) => bunyi(f, .5, .1, 'sine', i * .5)); await narasi('Lalu, lonceng berbunyi.'); await pikir('Untuk orang lain, ruangan ini sunyi. Bagiku, ini seperti pulang.', 'Aku bisa melihat apa yang akan terjadi sebelum terjadi. Di Ruang Sunyi, kami menyebutnya Prediction.');
+  [784, 784, 784].forEach((f, i) => bunyi(f, .5, .1, 'sine', i * .5)); await narasi('Lalu, lonceng berbunyi.'); await pikir('Bagi orang lain, kesunyian ini berat. Bagiku, rasanya seperti pulang.', 'Aku bisa melihat apa yang akan terjadi sebelum terjadi. Di Ruang Sunyi, kami menyebutnya Prediction.');
   const H = await Level.main('ujian', berkas); terapkan('ujian', H);
   await kelas('ujian'); mode('Chapter 3: Ujian Diam'); for (const x of ['Claire', 'Marcus', 'Toby', 'Ivy']) wajah(x, 'senang'); kamera(378, 800, 1.1);
   await narasi('Kelas Empat menang untuk pertama kalinya dalam enam tahun.'); await bicara('Marcus', 'Kita menang! Kita benar-benar menang!', 'senang');
@@ -95,10 +95,10 @@ async function bab4() {
   await narasi('Bu Hale, guru pengawas kami, membacakan aturan lelang sampai habis.'); await bicara('Hale', 'Aturan terakhir: setiap barang dari lelang boleh dibawa ke ruang ujian.');
   await pikir('Hampir tidak ada yang mendengarkan kalimat itu.', 'Di ruangan yang melarang catatan apa pun, selembar kertas yang boleh diisi apa saja adalah barang paling mahal di sekolah ini.', 'Lalu, aku membaca label kunci jawaban itu. Di sudutnya ada huruf yang sangat kecil: "Tahun lalu."');
   kamera(300, 350, 1.72); await pikir('Kelas Satu belum membacanya. Aku hanya perlu membuat mereka menginginkan barang yang salah.');
-  kamera(sosok.Toby.x, 860, 1.72); await pikir('Ada satu masalah. Sejak Ujian Diam, aku tidak bisa lagi meramalkan tindakan Toby.', 'Kalau aku melibatkannya, Prediction akan berhenti di sebuah tanda tanya.');
+  kamera(sosok.Toby.x, 860, 1.72); await pikir('Ada satu masalah. Sejak Ujian Diam, aku tidak bisa lagi meramalkan tindakan Toby.', 'Kalau dia hanya meneruskan ucapanku, aku masih bisa melihat akhirnya. Kalau aku membiarkannya memutuskan sendiri, Prediction berhenti di sebuah tanda tanya.');
   const H = await Level.main('lelang', berkas), ids = H.ids; terapkan('lelang', H);
   await kelas('lelang'); mode('Chapter 4: Lelang'); for (const x of ['Claire', 'Marcus', 'Toby', 'Ivy']) wajah(x, 'senang'); kamera(378, 800, 1.1);
-  await narasi(ids.includes('buku') || ids.includes('label') ? 'Kami menang lagi. Seluruh kelas memuji Claire.' : 'Kami menang lagi.');
+  await narasi(ids.includes('buku') ? 'Kami menang lagi. Seluruh kelas memuji Claire.' : 'Kami menang lagi.');
   if (ids.includes('buku')) { await bicara('Claire', 'Gagasan itu muncul begitu saja ketika aku membaca buku perpustakaan. Aku sendiri heran.', 'senang'); await pikir('Aku mengangguk bersama yang lain.'); }
   if (H.R.buta) { await bicara('Toby', 'Ayahku bukan juru lelang. Aku hanya gugup, lalu angka-angka itu keluar sendiri!', 'senang'); await pikir('Dia berhenti tepat satu koin di bawah batas Adrian. Orang gugup tidak berhitung serapi itu.', 'Aku menyimpan pikiran itu di tempat aku menyimpan pipa air.'); }
   else if (H.R.korban.length) { wajah('Claire', 'sedih'); await narasi('Claire tertawa bersama yang lain, tetapi tangannya masih gemetar. Dia belum tidur nyenyak selama dua hari.'); }
@@ -129,7 +129,7 @@ async function bab5() {
 async function bab6() {
   mode('Chapter 6: Bangku Kosong'); await kelas('ujian'); await kartuBab('Chapter 6', 'Bangku Kosong');
   await narasi('Dua kemenangan tidak cukup. Pada akhir tahun, Kelas Empat masih berada di urutan terakhir. Satu murid harus pergi.', 'Pada minggu yang sama, seorang murid Kelas Dua dipukul sampai pingsan di tangga timur.');
-  kamera(sosok.Marcus.x, 860, 1.72); wajah('Marcus', 'sedih'); await narasi('Marcus sedang berada di dekat sana. Marcus punya motif. Tangan Marcus lecet.');
+  kamera(sosok.Marcus.x, 860, 1.72); wajah('Marcus', 'sedih'); await narasi('Marcus sedang berada di dekat sana. Korban itu pernah menertawakan ayahnya. Tangan Marcus lecet.', 'Sekolah tidak perlu lagi memilih siapa yang harus pergi. Sidang itu yang memilihkan.');
   if (S.retak.Marcus) await narasi('Surat peringatan dari Ujian Diam masih ada di berkasnya. Surat itu dibacakan lebih dahulu.');
   await aula({ Hale: 230, Adrian: 430, Toby: 580, Noah: 700, Marcus: [860, 'sedih'] }); mode('Chapter 6: Bangku Kosong');
   await bicara('Hale', 'Saya akan membacakan aturan sidang. Terdakwa boleh berbicara. Saksi boleh berbicara.'); await bicara('Hale', 'Hanya ketua dewan murid yang boleh menutup sidang.');
@@ -137,13 +137,14 @@ async function bab6() {
   await bicara('Hale', 'Salinan lengkap sidang akan dikirim kepada keluarga semua murid. Itulah satu-satunya surat yang boleh keluar dari tembok ini.');
   await pikir('Aku tahu bahwa Marcus tidak bersalah. Dari jendela perpustakaan, aku melihat pelakunya.', 'Aku mengingat waktunya, sepatunya, dan tangan yang dia pakai. Aku bisa menyelamatkan Marcus dengan empat kalimat.', 'Sesudah empat kalimat itu, semua orang akan bertanya bagaimana murid bernilai lima puluh bisa mengingat sepatu orang dari jarak enam puluh meter.');
   await bicara('Hale', 'Apakah ada saksi?'); kamera(640, 760, 1.3); sosok.Toby.el.classList.add('balik'); await narasi('Toby menoleh kepadaku sekejap.'); sosok.Toby.el.classList.remove('balik');
-  S.pilih.marcus = await pilihDua([{ id: 'lantai', t: 'Menatap lantai', b: 'Empat kalimat itu akan mengakhiri persembunyianku.' }, { id: 'ingin', t: 'Berdiri', b: 'Hanya empat kalimat yang diperlukan.' }]);
-  if (S.pilih.marcus === 'ingin') await pikir('Aku sudah menyusun empat kalimat itu. Lalu, aku menghitung apa yang terjadi sesudahnya.', 'Kakiku tidak bergerak.');
-  await narasi('Aku menatap lantai.'); catat('marcus', 'Hari ke-190. Dia tahu bahwa Marcus tidak bersalah. Dia menatap lantai.');
+  await pikir('Aku tidak akan berdiri. Aku sudah memutuskannya sebelum Bu Hale selesai bertanya.');
+  S.pilih.marcus = await pilihDua([{ id: 'lantai', t: 'Menatap lantai', b: 'Aku tidak ingin melihat wajahnya.' }, { id: 'tatap', t: 'Menatap Marcus', b: 'Aku tetap akan diam. Setidaknya, aku tidak akan berpaling.' }]);
+  if (S.pilih.marcus === 'tatap') { kamera(860, 760, 1.3); await narasi('Aku tetap diam, tetapi aku tidak berpaling. Di antara seratus wajah, mata Marcus berhenti padaku.', 'Dia mengerutkan dahi. Dia belum mengerti apa yang dia lihat.'); catat('marcus', 'Hari ke-190. Dia tahu bahwa Marcus tidak bersalah. Dia diam, tetapi dia tidak berpaling.'); }
+  else { await narasi('Aku menatap lantai.'); catat('marcus', 'Hari ke-190. Dia tahu bahwa Marcus tidak bersalah. Dia menatap lantai.'); }
   await bicara('Hale', 'Tidak ada saksi. Marcus dikeluarkan dari Akademi Wexley.'); kamera(860, 760, 1.3); await narasi('Marcus tidak berteriak. Untuk pertama kalinya, dia tidak berteriak.');
   await gerbang({ Marcus: [300, 'sedih'], Noah: 80 }); mode('Chapter 6: Bangku Kosong');
   await narasi('Malam itu, Marcus duduk di halaman dekat gerbang dengan satu tas kecil.');
-  S.pilih.tangga = await pilihDua([{ id: 'hangat', t: 'Duduk di sebelahnya', b: 'Aku tidak tahu apa yang harus kukatakan. Aku tetap berjalan ke sana.' }, { id: 'dingin', t: 'Melihat dari jauh', b: 'Orang yang menatap lantai tidak berhak menghiburnya.' }]);
+  S.pilih.tangga = await pilihDua([{ id: 'hangat', t: 'Duduk di sebelahnya', b: 'Aku tidak tahu apa yang harus kukatakan. Aku tetap berjalan ke sana.' }, { id: 'dingin', t: 'Melihat dari jauh', b: 'Orang yang diam di ruang sidang tidak berhak menghiburnya.' }]);
   if (S.pilih.tangga === 'hangat') { await melangkah('Noah', 200); await narasi('Dia menangis tanpa menutupi wajahnya. Aku duduk di sebelahnya.', 'Aku menghitung: tiga detik sebelum menepuk bahunya, dua detik sebelum melepaskannya.'); await bicara('Marcus', 'Terima kasih. Hanya kamu yang datang.', 'sedih'); catat('tangga', 'Malam itu, dia duduk di sebelah Marcus. Dia satu-satunya yang datang.', 1); }
   else { await narasi('Dari jauh, aku melihatnya menangis tanpa menutupi wajahnya. Tidak ada yang datang.'); catat('tangga', 'Malam itu, dia melihat Marcus dari jauh. Dia tidak mendekat.'); }
   await kamar({ Noah: 250, Toby: 790 }); mode('Chapter 6: Bangku Kosong');
@@ -151,9 +152,9 @@ async function bab6() {
   await gerbang({ Marcus: 520, Noah: 250, Ivy: 130 }, 'cerita pagi', { truk: 1 }); mode('Chapter 6: Bangku Kosong');
   await narasi('Pagi harinya, gerbang dibuka untuk Marcus.'); tampakkan('jeruji', 0); gaduh(.5, .2, 300); await keGerbang('Marcus'); angkat('Marcus');
   await narasi('Ayahnya menunggu di samping truk ikan yang sudah tua, lalu memeluknya begitu erat sampai tasnya jatuh.', 'Di belakang truk itu, mobil putih tetap diam. Orang di dalamnya bahkan tidak mengangkat kepala.'); await pikir('Marcus bukan orang yang mereka tunggu.'); tampakkan('jeruji', 1);
-  await bicara('Ivy', 'Kamu menatap lantai. Orang yang tidak tahu apa-apa akan menatap hakim.'); await narasi('Aku tidak menjawab.');
+  await bicara('Ivy', S.pilih.marcus === 'tatap' ? 'Kamu menatap Marcus sampai dia keluar. Orang yang tidak tahu apa-apa akan menatap hakim.' : 'Kamu menatap lantai. Orang yang tidak tahu apa-apa akan menatap hakim.'); await narasi('Aku tidak menjawab.');
   await bicara('Ivy', 'Aku tidak akan bertanya mengapa. Aku hanya ingin tahu satu hal.'); await bicara('Ivy', 'Apa yang kamu inginkan, Noah?');
   S.pilih.ivy1 = await pilihDua([{ id: 'lulus', t: '"Lulus."', b: 'Itu jawaban yang paling aman.' }, { id: 'kosong', t: '"Tidak ada."', b: 'Itu jawaban yang paling dekat dengan kebenaran.' }]);
   await bicara('Noah', S.pilih.ivy1 === 'lulus' ? 'Lulus.' : 'Tidak ada.'); await narasi('Dia menulis sesuatu di sudut gambarnya.');
-  await bicara('Ivy', 'Itu jawaban yang bagus. Tahun depan aku akan bertanya lagi, kalau-kalau kamu ingin menjawab dengan jujur.');
+  await bicara('Ivy', S.pilih.ivy1 === 'lulus' ? 'Itu jawaban yang bagus. Tahun depan aku akan bertanya lagi, kalau-kalau kamu ingin menjawab dengan jujur.' : 'Itu hampir jujur. Tahun depan aku akan bertanya lagi.');
 }

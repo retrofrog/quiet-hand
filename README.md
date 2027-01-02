@@ -15,7 +15,7 @@ Lalu, buka http://localhost:5184.
 - Ketuk layar untuk melanjutkan cerita, dan pilih salah satu jawaban Noah.
 - Di Ruang Sunyi, ketuk dinding sesuai pola untuk berbicara dengan sel sebelah.
 - Di setiap level, Noah bisa melihat masa depan lewat Prediction. Baca sifat orang-orangnya, ubah satu atau dua hal kecil, lalu lihat akibatnya. Jika hasilnya buruk, tekan Rewind dan coba cara lain.
-- Ada satu orang yang tidak bisa diramalkan Noah. Kalau kamu melibatkannya, Prediction berhenti di sebuah tanda tanya, dan kamu harus memilih tanpa melihat akhirnya.
+- Ada satu orang yang tidak bisa diramalkan Noah. Kalau kamu membiarkan orang itu memutuskan sendiri, Prediction berhenti di sebuah tanda tanya, dan kamu harus memilih tanpa melihat akhirnya.
 - Setiap level punya tiga segel: menang, tanpa jejak, dan tanpa korban. Segel membuka arsip di buku catatan.
 - Seseorang mencatat pilihanmu. Catatan itu akan dibacakan pada akhir cerita.
 

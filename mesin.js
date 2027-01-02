@@ -98,7 +98,7 @@ function bulat(n, d, e = '') { const s = el('span', '', 'bulat'), c = document.c
 
 /* ---------- teks: keterangan, kartu ucapan, dan pilihan ---------- */
 function tulis(t, hati) { const k = $('#teks'); k.className = hati ? 'hati' : ''; k.innerHTML = '<span></span>'; k.firstChild.textContent = t; }
-function kartu(n, teks, e, polos) { const k = $('#teks'), s = el('span'); k.className = 'kartu'; s.append(Object.assign(el('b'), { textContent: n }), teks); k.replaceChildren(...(polos ? [s] : [bulat(n, 66, e), s])); }
+function kartu(n, teks, e, polos) { const k = $('#teks'), s = el('span'); k.className = 'kartu'; s.append(Object.assign(el('b'), { textContent: n === 'Hale' ? 'Bu Hale' : n }), teks); k.replaceChildren(...(polos ? [s] : [bulat(n, 66, e), s])); }
 /* Menunggu pemain mengetuk layar untuk melanjutkan. */
 let lanjutkan = null;
 function lanjut() { return new Promise(r => setTimeout(() => { $('#teks').classList.add('tunggu'); lanjutkan = () => { lanjutkan = null; $('#teks').classList.remove('tunggu'); bunyi(620, .04, .04); r(); }; }, 230)); }
