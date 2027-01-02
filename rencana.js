@@ -22,7 +22,7 @@ const UBAH = {
   jendela: { nama: 'Jendela', ket: 'Buka kait jendela tangga. Angin malam akan bertiup ke pintu Kelas Satu.' },
 };
 function susun(pilih) {
-  const p = Object.fromEntries(pilih.map(x => [x, 1])), L = [['n', 'Jam kedua puluh. Setiap kata mengurangi satu poin.']], R = [], jejak = [], korban = []; let tempel = false, gagal = '';
+  const p = Object.fromEntries(pilih.map(x => [x, 1])), L = [['n', 'Ini jam kedua puluh. Setiap kata mengurangi satu poin.']], R = [], jejak = [], korban = []; let tempel = false, gagal = '';
   if (p.jendela) { L.push(['x', 'jendela'], ['n', 'Kait jendela tangga sudah kubuka. Angin malam mulai masuk.']); }
   if (p.pintu) L.push(['x', 'kunci'], ['n', 'Pintu kelas kami sudah kukunci dari dalam.']);
   if (p.pesan) { L.push(['p', 'Noah', 'tunjuk'], ['e', 'Marcus', 'kaget'], ['n', 'Pesanku berpindah dari meja ke meja. Marcus membacanya, lalu mengangguk.'], ['p', 'Noah', ''], ['e', 'Marcus', '']); jejak.push('Marcus menyimpan pesanmu. Dia tahu siapa yang menyuruhnya.'); }
@@ -37,7 +37,7 @@ function susun(pilih) {
     } else {
       tempel = true;
       L.push(['j', 'Claire', 'tangga4'], ['j', 'Claire', 'tangga1'], ['x', 'tempel'], ['p', 'Claire', ''], ['j', 'Claire', 'tangga4'], ['j', 'Claire', 'kursi'], ['e', 'Claire', ''], ['n', 'Itu bohong. Mereka belum kehilangan satu poin pun.'],
-        ['j', 'Chloe', 'pintu1'], ['e', 'Chloe', 'kaget'], ['t', 500], ['p', 'Chloe', 'tunjukkiri'], ['U', 'Chloe', 'Siapa yang berbicara?'], ['e', 'Owen', 'kaget'], ['p', 'Owen', 'angkat'], ['u', 'Owen', 'Bukan aku!'], ['e', 'Vivian', 'marah'], ['p', 'Vivian', 'tunjuk'], ['u', 'Vivian', 'Kamu berbohong!'], ['e', 'Adrian', 'kaget'], ['p', 'Adrian', 'angkat'], ['u', 'Owen', 'Aku diam!'], ['u', 'Vivian', 'Barusan kamu berbicara!'], ['u', 'Chloe', 'Kalian berdua, diam!'], ['n', 'Adrian tidak bisa menghentikan mereka tanpa berbicara.']);
+        ['j', 'Chloe', 'pintu1'], ['e', 'Chloe', 'kaget'], ['t', 500], ['p', 'Chloe', 'tunjukkiri'], ['U', 'Chloe', 'Siapa yang berbicara?'], ['e', 'Owen', 'kaget'], ['p', 'Owen', 'angkat'], ['u', 'Owen', 'Bukan aku!'], ['e', 'Vivian', 'marah'], ['p', 'Vivian', 'tunjuk'], ['u', 'Vivian', 'Kamu berbohong!'], ['e', 'Adrian', 'kaget'], ['p', 'Adrian', 'angkat'], ['u', 'Owen', 'Aku diam!'], ['u', 'Vivian', 'Tadi kamu berbicara!'], ['u', 'Chloe', 'Kalian berdua, diam!'], ['n', 'Adrian tidak bisa menghentikan mereka tanpa berbicara.']);
       R.push(['tempel', 'Pintu Kelas Satu'], ['Chloe', 'Chloe membacanya'], ['ribut', 'Kelas Satu ribut']);
       if (p.jendela) { L.push(['x', 'angin'], ['n', 'Angin menerbangkan kertas itu keluar jendela. Tidak ada bukti yang tersisa.']); R.push(['jendela', 'Jendela', 1], ['hilang', 'Bukti hilang']); }
       else { L.push(['e', 'Adrian', ''], ['p', 'Adrian', ''], ['j', 'Adrian', 'tangga1'], ['x', 'simpan'], ['n', 'Adrian mencabut kertas itu dan menyimpannya.'], ['j', 'Adrian', 'kursi']); jejak.unshift('Adrian menyimpan kertas itu. Dia tahu bahwa ada orang lain di balik Claire.'); R.push(['Adrian', 'Adrian menyimpan bukti']); }
@@ -47,15 +47,15 @@ function susun(pilih) {
   if (!tempel) {
     L.push(['n', 'Kelas Satu mengirim Owen. Mereka ingin memancing Marcus.'], ['e', 'Owen', 'marah'], ['j', 'Owen', 'tangga1'], ['j', 'Owen', 'tangga4'], ['j', 'Owen', 'pintu4']); R.push(['Owen', 'Owen turun']);
     if (p.pintu) {
-      L.push(['p', 'Owen', 'gemetar'], ['x', 'terkunci'], ['e', 'Owen', 'sedih'], ['p', 'Owen', ''], ['j', 'Owen', 'tangga4'], ['j', 'Owen', 'tangga1'], ['j', 'Owen', 'kursi'], ['e', 'Owen', ''], ['n', 'Sekarang semuanya diam. Terlalu diam.'], ['t', 900], ['u', 'Toby', 'Sepi sekali, ya.'], ['n', 'Bertahan saja tidak cukup. Mereka juga harus berbicara.']);
+      L.push(['p', 'Owen', 'gemetar'], ['x', 'terkunci'], ['e', 'Owen', 'sedih'], ['p', 'Owen', ''], ['j', 'Owen', 'tangga4'], ['j', 'Owen', 'tangga1'], ['j', 'Owen', 'kursi'], ['e', 'Owen', ''], ['n', 'Sekarang semuanya diam, bahkan terlalu diam.'], ['t', 900], ['u', 'Toby', 'Sepi sekali, ya.'], ['n', 'Bertahan saja tidak cukup. Mereka juga harus berbicara.']);
       if (!p.kertas) R.push(['pintu', 'Pintu terkunci', 1]); R.push(['Toby', 'Toby bosan']); gagal ||= 'Tidak ada yang terpancing, tetapi Kelas Satu juga tidak berbicara.';
     } else {
       L.push(['p', 'Owen', 'tunjukkiri'], ['x', 'rak'], ['e', 'Marcus', 'marah'], ['e', 'Claire', 'kaget'], ['e', 'Ivy', 'kaget'], ['e', 'Toby', 'kaget', 'r'], ['u', 'Toby', 'Wah!']); R.push(['rak', 'Rak jatuh']);
       if (p.pesan) {
-        L.push(['p', 'Marcus', 'tunjuk'], ['j', 'Marcus', 'dekatpintu4'], ['p', 'Owen', 'gemetar'], ['e', 'Owen', 'kaget'], ['U', 'Owen', 'Lepaskan aku!'], ['u', 'Owen', 'Tolong! Adrian!'], ['e', 'Chloe', 'kaget'], ['j', 'Chloe', 'tangga1'], ['u', 'Chloe', 'Owen!'], ['n', 'Lima kata. Marcus sendiri tidak bersuara sama sekali.'], ['e', 'Claire', 'sedih']);
+        L.push(['p', 'Marcus', 'tunjuk'], ['j', 'Marcus', 'dekatpintu4'], ['p', 'Owen', 'gemetar'], ['e', 'Owen', 'kaget'], ['U', 'Owen', 'Lepaskan aku!'], ['u', 'Owen', 'Tolong! Adrian!'], ['e', 'Chloe', 'kaget'], ['j', 'Chloe', 'tangga1'], ['u', 'Chloe', 'Owen!'], ['n', 'Itu lima kata. Marcus sendiri tidak bersuara sama sekali.'], ['e', 'Claire', 'sedih']);
         korban.push('Marcus mendapat catatan kekerasan. Suatu hari, catatan itu akan dipakai untuk melawannya.'); R.unshift(['pesan', 'Pesan', 1]); R.push(['Marcus', 'Marcus menangkap Owen'], ['teriak', 'Owen berteriak']);
       } else {
-        L.push(['p', 'Marcus', 'gemetar'], ['U', 'Marcus', 'Siapa yang melakukan ini?'], ['u', 'Marcus', 'Keluar kamu!'], ['p', 'Marcus', ''], ['u', 'Claire', 'Marcus, diam!'], ['e', 'Claire', 'sedih'], ['n', 'Selalu Marcus.']); R.push(['Marcus', 'Marcus terpancing'], ['teriak', 'Marcus berteriak']);
+        L.push(['p', 'Marcus', 'gemetar'], ['U', 'Marcus', 'Siapa yang melakukan ini?'], ['u', 'Marcus', 'Keluar kamu!'], ['p', 'Marcus', ''], ['u', 'Claire', 'Marcus, diam!'], ['e', 'Claire', 'sedih'], ['n', 'Selalu saja Marcus yang terpancing.']); R.push(['Marcus', 'Marcus terpancing'], ['teriak', 'Marcus berteriak']);
         gagal ||= p.jendela ? 'Jendela itu tidak mengubah apa-apa di kelas kami.' : '';
       }
     }

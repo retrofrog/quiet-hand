@@ -14,14 +14,14 @@ Lalu, buka http://localhost:5184.
 
 - Ketuk layar untuk melanjutkan cerita, dan pilih salah satu dari dua jawaban Noah.
 - Di Ruang Sunyi, ketuk dinding sesuai pola untuk berbicara dengan sel sebelah.
-- Dalam ujian kelas, Noah bisa melihat masa depan. Baca sifat orang-orangnya, ubah satu atau dua hal kecil, lalu lihat akibatnya.
+- Dalam ujian kelas, Noah bisa melihat masa depan. Baca sifat orang-orangnya, ubah satu atau dua hal kecil, lalu lihat akibatnya. Jika hasilnya buruk, tekan Rewind dan coba cara lain.
 - Setiap ujian punya tiga segel: menang, tanpa jejak, dan tanpa korban.
 
 Saat ini tersedia Bab 1 sampai Bab 3.
 
 ## Isi
 
-- `game.js`: cerita, kamar asrama, buku catatan, dan simpanan
+- `game.js`: cerita, kamar asrama, buku catatan, dan progres
 - `mesin.js`: suara, gambar, kamera, boneka, dan ketukan
 - `ujian.js` dan `rencana.js`: level Ujian Diam dan aturannya
 - `boneka.js`, `gedung.js`, `latar.js`: gambar tokoh dan latar

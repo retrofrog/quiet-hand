@@ -89,7 +89,7 @@ async function ramal(ids) {
   const R = susun(ids); await putar(R); poin = hitung(R.langkah); setPoin(); const w = poin[4] > poin[1], segel = segelDari(R), n = segel.reduce((a, b) => a + b, 0); riwayat[kunciPilihan(ids)] = { w, n };
   tampilHasil(R, w, segel, w ? 'Kita menang' : 'Kita kalah'); if (w) [523, 659, 784].forEach((f, i) => bunyi(f, .35, .14, 'triangle', i * .1)); else bunyi(150, .5, .16, 'sawtooth');
   tulis(w ? (n === 3 ? 'Tidak ada bukti dan tidak ada korban. Tidak ada yang tahu bahwa aku melakukan sesuatu.' : [...R.korban, ...R.jejak][0]) : R.gagal || 'Untungnya, ini belum terjadi.');
-  aksi.replaceChildren(...[w && tombol('Jadikan nyata', 'utama', () => diam(wujudkan(ids))), tombol('Putar balik', w ? 'lain' : 'utama', () => diam(balik()))].filter(Boolean));
+  aksi.replaceChildren(...[w && tombol('Jadikan nyata', 'utama', () => diam(wujudkan(ids))), tombol('Rewind', w ? 'lain' : 'utama', () => diam(balik()))].filter(Boolean));
 }
 async function balik() { const s = ++sesi; kebut = 1; aksi.replaceChildren(); app.classList.add('putar'); [620, 540, 460, 380, 300, 240].forEach((f, i) => bunyi(f, .1, .09, 'triangle', i * .1)); getar(30); reset(700 / laju); await tunggu(820, s); app.classList.remove('putar'); pilih(); }
 
@@ -113,13 +113,13 @@ function pilih() {
 async function wujudkan(ids) {
   const R = susun(ids), segel = segelDari(R), ram = hitung(R.langkah)[4]; await putar(R, true); const s = sesi; poin = hitung(R.langkah, true); setPoin();
   tampilHasil(R, true, segel, 'Kita menang'); tulis('Semua orang bersorak tanpa suara.'); [523, 659, 784, 1047].forEach((f, i) => bunyi(f, .4, .14, 'triangle', i * .11)); await tunggu(2600, s);
-  hasil.hidden = true; kamera(sosok.Toby.x, sosok.Toby.y - 130, 1.72); tulis(`Aneh. Aku meramalkan ${ram} poin, bukan ${poin[4]}. Toby tidak mengucapkan satu kata pun.`, true); await tunggu(900, s);
+  hasil.hidden = true; kamera(sosok.Toby.x, sosok.Toby.y - 130, 1.72); tulis(`Ini aneh. Aku meramalkan ${ram} poin, bukan ${poin[4]}. Toby tidak mengucapkan satu kata pun.`, true); await tunggu(900, s);
   aksi.replaceChildren(tombol('Mungkin hanya kebetulan', 'utama', () => akhir(ids, R, segel)));
 }
 function akhir(ids, R, segel) {
   const n = segel.reduce((a, b) => a + b, 0), c = el('div', '', 'catatan'), k = el('div', '', 'kaki'), w = el('div'); ++sesi; aksi.replaceChildren(); tulis(''); hasil.hidden = true;
   c.append(el('p', R.catatan), el('p', 'Ditulis oleh seseorang yang memperhatikanmu.', 'kecil'));
-  k.append(capSegel(segel, .5), el('p', n === 3 ? 'Tiga segel. Kamu menang tanpa meninggalkan apa pun.' : 'Ada cara yang lebih bersih. Kamu boleh mencarinya, atau menerima hasil ini.'), tombol('Terima hasil ini', 'utama', () => { tutup.hidden = true; selesaiLevel({ ids, R, segel }); }));
+  k.append(capSegel(segel, .5), el('p', n === 3 ? 'Kamu mendapat tiga segel dan menang tanpa meninggalkan apa pun.' : 'Ada cara yang lebih bersih. Kamu boleh mencarinya, atau menerima hasil ini.'), tombol('Terima hasil ini', 'utama', () => { tutup.hidden = true; selesaiLevel({ ids, R, segel }); }));
   if (n < 3) k.append(tombol('Cari cara lain', 'lain', () => { tutup.hidden = true; diam(balik()); }));
   w.append(c, k); tutup.className = 'akhir'; tutup.replaceChildren(w); tutup.hidden = false; gaduh(.15, .1);
 }

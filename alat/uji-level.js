@@ -1,7 +1,7 @@
 /* node alat/uji-level.js : memeriksa semua kombinasi pilihan di level Ujian Diam. */
 const N = require('../rencana.js'), ids = Object.keys(N.UBAH), semua = [[]]; let gagal = 0, tiga = 0;
 for (let i = 0; i < ids.length; i++) { semua.push([ids[i]]); for (let j = i + 1; j < ids.length; j++) semua.push([ids[i], ids[j]]); }
-const buruk = /\b(nggak|gak|tak|cuma|gimana|kasih|bikin|aja|udah|banget|kayak|mikir|bilang|ngobrol|nih|tuh|dong|sih|deh|kok|lho|tapi|kalo|soal|terlanjur)\b|[\u2013\u2014]/;
+const buruk = /\b(nggak|gak|tak|cuma|gimana|kasih|bikin|aja|udah|banget|kayak|mikir|bilang|ngobrol|nih|tuh|dong|sih|deh|kok|lho|tapi|kalo|barusan|soal|terlanjur)\b|[\u2013\u2014]/;
 for (const p of semua) {
   const R = N.susun(p), A = N.hitung(R.langkah), B = N.hitung(R.langkah, true), s = N.segelDari(R), n = s.reduce((a, b) => a + b, 0); if (n === 3) tiga++;
   const toby = N.berlaku(R.langkah).filter(x => /u/i.test(x[0]) && x[1] === 'Toby').length, teks = [...R.langkah.filter(x => /[nuU]/.test(x[0])).map(x => x[0] === 'n' ? x[1] : x[2]), ...R.jejak, ...R.korban, R.gagal, R.catatan, ...R.rantai.map(x => x[1])];
