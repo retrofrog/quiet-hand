@@ -1,5 +1,5 @@
-/* node alat/uji-coba.js : memeriksa semua kombinasi pilihan di level Ujian Diam. */
-const N = require('../uji-coba/rencana.js'), ids = Object.keys(N.UBAH), semua = [[]]; let gagal = 0, tiga = 0;
+/* node alat/uji-level.js : memeriksa semua kombinasi pilihan di level Ujian Diam. */
+const N = require('../rencana.js'), ids = Object.keys(N.UBAH), semua = [[]]; let gagal = 0, tiga = 0;
 for (let i = 0; i < ids.length; i++) { semua.push([ids[i]]); for (let j = i + 1; j < ids.length; j++) semua.push([ids[i], ids[j]]); }
 const buruk = /\b(nggak|gak|tak|cuma|gimana|kasih|bikin|aja|udah|banget|kayak|mikir|bilang|ngobrol|nih|tuh|dong|sih|deh|kok|lho|tapi|kalo|soal|terlanjur)\b|[\u2013\u2014]/;
 for (const p of semua) {

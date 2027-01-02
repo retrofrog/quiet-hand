@@ -1,28 +1,30 @@
 # Quiet Hand
 
-Game cerita dan strategi untuk browser, di PC maupun ponsel. Noah bisa menjawab semua soal ujian, tetapi dia harus menyembunyikannya. Dalam ujian khusus selama tiga hari, dia menyelamatkan kelasnya dari belakang layar.
+Game cerita dan strategi untuk browser, di PC maupun ponsel. Noah adalah mahakarya Ruang Sunyi, tempat anak-anak dilatih tanpa boleh berbicara. Dia melarikan diri ke sebuah sekolah asrama dan harus terlihat seperti murid biasa.
 
-Setiap hari, pemain menemui tiga orang dan memilih satu dari dua jawaban.
-
-## Menjalankan
+Mainkan di https://retrofrog.github.io/quiet-hand/ atau jalankan di komputer sendiri:
 
 ```
 node alat/server.js
 ```
 
-Mainkan di https://retrofrog.github.io/quiet-hand/ atau buka http://localhost:5184 di komputer sendiri. Untuk mencoba di ponsel pada jaringan yang sama, jalankan `node alat/server.js ponsel`.
+Lalu, buka http://localhost:5184.
 
-## Kontrol
+## Cara bermain
 
-- PC: klik atau tekan spasi untuk melanjutkan, 1 sampai 9 untuk memilih, C untuk membuka catatan, dan Esc untuk kembali atau membuka menu.
-- Ponsel: ketuk layar. Game bisa dimainkan dalam posisi tegak maupun mendatar.
+- Ketuk layar untuk melanjutkan cerita, dan pilih salah satu dari dua jawaban Noah.
+- Di Ruang Sunyi, ketuk dinding sesuai pola untuk berbicara dengan sel sebelah.
+- Dalam ujian kelas, Noah bisa melihat masa depan. Baca sifat orang-orangnya, ubah satu atau dua hal kecil, lalu lihat akibatnya.
+- Setiap ujian punya tiga segel: menang, tanpa jejak, dan tanpa korban.
+
+Saat ini tersedia Bab 1 sampai Bab 3.
 
 ## Isi
 
-- `naskah.js`: aturan main, naskah, dan alur cerita
-- `tokoh.js` dan `latar.js`: ilustrasi SVG
-- `suara.js`: musik dan efek suara
-- `game.js` dan `index.html`: tampilan
-- `alat/uji.js`: pemeriksaan logika, keadilan, keseimbangan, dan bahasa
-- `alat/baca.js`: mencetak naskah sesuai urutan yang dilihat pemain
-- `alat/lembar.html`: contoh semua tokoh dan latar
+- `game.js`: cerita, kamar asrama, buku catatan, dan simpanan
+- `mesin.js`: suara, gambar, kamera, boneka, dan ketukan
+- `ujian.js` dan `rencana.js`: level Ujian Diam dan aturannya
+- `boneka.js`, `gedung.js`, `latar.js`: gambar tokoh dan latar
+- `alat/uji.js` dan `alat/uji-level.js`: pemeriksaan bahasa dan semua kombinasi level
+- `alat/versi.js`: menandai versi sebelum diunggah
+- `alat/ukur.js`: mengukur kelancaran
