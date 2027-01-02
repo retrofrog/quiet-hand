@@ -17,11 +17,13 @@ function gaduh(lama = .5, keras = .4, nada = 900) { if (!ctx || !nyala) return; 
 addEventListener('pointerdown', () => { try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch { /* tanpa suara */ } }, true);
 /* Pola ketukan: [1, 2, 1] berarti tok, tok-tok, tok. */
 const POLA = { sana: [1, 2, 1], sini: [2, 2], jangan: [3, 1] };
+let terjemah = null;   /* diisi oleh game.js: sesudah cerita tamat, setiap ketukan diberi arti */
 function waktuPola(p) { const t = []; let w = 0; for (const g of p) { for (let i = 0; i < g; i++) { t.push(w); w += .17; } w += .3; } return t; }
 function ketukPola(p, keras = .1) { const t = waktuPola(p); t.forEach(x => bunyi(190, .07, keras, 'sine', x)); getar(t.flatMap((x, i) => i ? [Math.round((x - t[i - 1]) * 1000) - 35, 35] : [35])); return (t[t.length - 1] + .3) * 1000; }
 const ketukan = () => ketukPola(POLA.sana);
 /* Memperdengarkan pola dari balik dinding, sambil menyalakan titik-titiknya di layar. */
 async function pola(p, arti = '', keras = .1) {
+  arti ||= terjemah?.(p) || '';
   const T = $('#titik'), I = []; if (T) { T.replaceChildren(...p.map(g => { const s = el('span'); for (let i = 0; i < g; i++) I.push(s.appendChild(el('i'))); return s; }), Object.assign(el('em'), { textContent: arti })); T.classList.add('tampak'); }
   waktuPola(p).forEach((x, i) => setTimeout(() => I[i]?.classList.add('nyala'), x * 1000)); await jeda(ketukPola(p, keras) + 350);
 }
@@ -64,7 +66,10 @@ async function pakaiSet(id) { const d = await siapSet(id); if (d.parentNode !== 
 function ukurLayar() { const k = $('#panggung').getBoundingClientRect(); skala = Math.min(k.width / 1000, k.height / 1040) || .4; }
 /* Kamera mendekat ke titik (x, y). Tanpa isi, kamera memperlihatkan seluruh latar. */
 let posisi = [], tampak = [0, 1000];
+/* Gerbang berada jauh di belakang, jadi kamera dasarnya sedikit lebih dekat. */
+const KAMERA_DASAR = { gerbang: [410, 850, 1.05] };
 function kamera(x, y, z = 1) {
+  if (x == null && KAMERA_DASAR[app.dataset.set]) [x, y, z] = KAMERA_DASAR[app.dataset.set];
   posisi = [x, y, z]; if (!$('#dunia')) return; const k = $('#panggung').getBoundingClientRect(), T = Math.max(1040, k.height / skala), tegak = T > 1250, d = $('#dunia').style, geser = (k.width - 1000 * skala) / 2, c = app.className; let tx = 0, ty = 0; d.transitionDuration = `${.75 / Math.min(laju * kebut, 3)}s`;
   if (z === 1) ty = tegak && (/cerita/.test(c) || /ramalan|nyata/.test(c) && hasil.hidden && !aksi.children.length) ? (T - 1040) * .5 : 0;
   else { if (tegak) z *= 1.28; tx = Math.min(0, Math.max(1000 - 1000 * z, 500 - x * z)); ty = 1060 * z > T ? Math.min(60, Math.max(T - 1060 * z, T * .52 - y * z)) : (T - 1060 * z) / 2; }
@@ -102,8 +107,9 @@ addEventListener('keydown', e => { if (lanjutkan && tutup.hidden && [' ', 'Enter
 async function narasi(...baris) { for (const t of baris) { tulis(t); await lanjut(); } }
 async function pikir(...baris) { for (const t of baris) { tulis(t, true); await lanjut(); } }
 async function bicara(n, t, e) {
-  const o = sosok[n]; if (o?.el.isConnected) { if (e !== undefined) wajah(n, e); kamera(o.x, o.y - 130 * o.s, app.dataset.set === 'kamar' ? 1.3 : 1.72); pose(n, o.p, 'bicara'); setTimeout(() => o.el.isConnected && /bicara/.test(o.el.className) && pose(n, o.p), 800); }
+  const o = sosok[n]; if (o?.el.isConnected) { if (e !== undefined) wajah(n, e); kamera(o.x, o.y - 130 * o.s, app.dataset.set === 'sekolah' ? 1.72 : 1.3); pose(n, o.p, 'bicara'); setTimeout(() => o.el.isConnected && /bicara/.test(o.el.className) && pose(n, o.p), 800); }
   kartu(n, t, e ?? o?.e ?? ''); getar(8); await lanjut();
 }
 async function bicaraPolos(nama, t) { kartu(nama, t, '', true); await lanjut(); }
+/* Pilihan cerita. Setiap pilihan punya teks (t) dan isi hati Noah (b). */
 function pilihDua(ops) { return new Promise(r => { aksi.replaceChildren(...ops.map(o => { const b = tombol('', 'opsi', () => { aksi.replaceChildren(); bunyi(520, .07, .1); getar(12); r(o.id); }); b.append(o.t, Object.assign(el('span', '', 'batin'), { textContent: o.b })); return b; })); }); }

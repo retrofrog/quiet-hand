@@ -1,8 +1,12 @@
-/* node alat/uji.js : memeriksa bahasa semua teks di game dan aturan level. Kombinasi level diperiksa oleh alat/uji-level.js. */
-const fs = require('fs'), path = require('path'), d = path.join(__dirname, '..'); let gagal = 0;
-const buruk = /\b(nggak|gak|tak|cuma|gimana|kasih|bikin|aja|udah|banget|kayak|mikir|bilang|ngobrol|nih|tuh|dong|sih|deh|kok|lho|tapi|kalo|barusan|ngomong|duluan|terlanjur|mempercayai|resiko|praktek)\b|[\u2013\u2014]/;
-for (const f of ['game.js', 'ujian.js', 'rencana.js', 'mesin.js', 'index.html', 'README.md']) for (const m of fs.readFileSync(path.join(d, f), 'utf8').matchAll(/(['`"])((?:(?!\1)[^\\\n]|\\.)*?[a-z] (?:(?!\1)[^\\\n]|\\.)*)\1/g)) if (buruk.test(m[2].replace(/terima kasih/gi, ''))) { gagal++; console.log('GAGAL bahasa', f, m[2].slice(0, 90)); }
-const N = require('../rencana.js'), ids = Object.keys(N.UBAH); let tiga = 0;
-for (let i = -1; i < ids.length; i++) for (let j = i; j < ids.length; j++) { if (i >= 0 && j === i) continue; const p = [ids[i], ids[j]].filter((x, k) => x && (k || i >= 0)), R = N.susun(i < 0 ? (j < 0 ? [] : [ids[j]]) : p); if (N.segelDari(R).reduce((a, b) => a + b, 0) === 3) tiga++; }
-if (tiga !== 1) { gagal++; console.log('GAGAL: tiga segel harus punya tepat satu cara, ada', tiga); }
-console.log(gagal ? `${gagal} kegagalan.` : 'Bahasa dan aturan lulus.'); process.exit(gagal ? 1 : 0);
+/* node alat/uji.js : memeriksa bahasa semua teks yang dibaca pemain, istilah yang dipakai, dan semua kombinasi level. */
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), d = path.join(__dirname, '..'); let gagal = 0;
+const BERKAS = ['game.js', 'cerita1.js', 'cerita2.js', 'cerita3.js', 'alur.js', 'level.js', 'rencana.js', 'mesin.js', 'index.html', 'README.md'];
+const buruk = /\b(nggak|gak|tak|cuma|gimana|kasih|bikin|aja|udah|banget|kayak|mikir|bilang|ngobrol|nih|tuh|dong|sih|deh|kok|lho|tapi|kalo|barusan|ngomong|duluan|terlanjur|mempercayai|resiko|praktek|ending|HP|settings)\b|[\u2013\u2014]/;
+/* Satu istilah untuk satu hal: Chapter (bukan Bab) dan Prediction (bukan Ramalan) di teks yang dibaca pemain. */
+const istilah = /\bBab \d|\bBab\b(?! \d)|\bRamalan\b/;
+for (const f of BERKAS) for (const m of fs.readFileSync(path.join(d, f), 'utf8').matchAll(/(['`"])((?:(?!\1)[^\\\n]|\\.)*?[a-z] (?:(?!\1)[^\\\n]|\\.)*)\1/g)) {
+  const t = m[2].replace(/terima kasih/gi, ''); if (/^[\w./ -]+$/.test(t) && !/ [a-z]+ [a-z]+ /.test(t)) continue;
+  if (buruk.test(t)) { gagal++; console.log('GAGAL bahasa', f, m[2].slice(0, 100)); } if (istilah.test(t)) { gagal++; console.log('GAGAL istilah', f, m[2].slice(0, 100)); }
+}
+try { execFileSync(process.execPath, [path.join(__dirname, 'uji-level.js')], { stdio: 'pipe' }); } catch (e) { gagal++; console.log(String(e.stdout).split('\n').filter(x => /GAGAL|kegagalan/.test(x)).join('\n')); }
+console.log(gagal ? `${gagal} kegagalan.` : 'Bahasa, istilah, dan aturan level lulus.'); process.exit(gagal ? 1 : 0);

@@ -2,7 +2,7 @@
    Setiap benda berbentuk [isi SVG, x, y, lebar, tinggi] dalam satuan dunia. */
 const LANTAI = { 1: 500, 4: 990 };
 const MULAI = { Vivian: [130, 1], Adrian: [300, 1], Chloe: [470, 1], Owen: [640, 1], Noah: [105, 4], Ivy: [243, 4], Claire: [381, 4], Toby: [519, 4], Marcus: [651, 4] };
-const TITIK = { tangga1: [872, 1], tangga4: [872, 4], pintu1: [715, 1], pintu4: [792, 4], dekatpintu4: [733, 4] };
+const TITIK = { tangga1: [872, 1], tangga4: [872, 4], pintu1: [715, 1], pintu4: [792, 4], dekatpintu4: [733, 4], depannoah: [196, 4], pegangan: [800, 1] };
 const Gedung = (() => {
   let b = 9; const r = () => (b = (b * 16807) % 2147483647) / 2147483647, n = x => x.toFixed(1), KRT = '#f7efdc';
   const g = (id, ...s) => `<linearGradient id="${id}" x2="0" y2="1">${s.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
@@ -52,6 +52,8 @@ ${satu()}${empat()}${tangga()}<path d="M14 502H985V560H14Z" fill="#3a2c3c"/><pat
     gembok: ['<path d="M757 872v-18q13-24 26 0v18" fill="none" stroke="#8a6416" stroke-width="8"/><rect x="746" y="870" width="48" height="42" rx="7" fill="#ffcf5a" stroke="#8a6416" stroke-width="4"/><path d="M770 884v14" stroke="#5c420c" stroke-width="7" stroke-linecap="round"/>', 740, 832, 60, 86],
     tempel: ['<path d="M790 352l56 5-5 72-56-5z" fill="#fffdf4"/><path d="M798 374l36 3M797 388l36 3M796 402l24 2" stroke="#e4483f" stroke-width="5" stroke-linecap="round"/><circle cx="818" cy="358" r="5" fill="#e4483f"/>', 780, 346, 72, 88],
     kertas: ['<path d="M424 986l48-13 9 17-50 12z" fill="#fffdf4" stroke="#b9ae94" stroke-width="2.500"/><path d="M436 987l28-7M439 992l20-5" stroke="#9db2d6" stroke-width="2.500"/>', 420, 968, 66, 38],
+    bendera: ['<path d="M0 0V-38" stroke="#4d3018" stroke-width="4" stroke-linecap="round"/><path d="M2-38L26-30L2-20Z" fill="#e4483f" stroke="#7d1a26" stroke-width="2"/>', -6, -44, 38, 48],
+    mahkota: ['<path d="M-26 0L-30-26L-13-12L0-32L13-12L30-26L26 0Z" fill="#ffcb4a" stroke="#8a6416" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-10" r="4" fill="#e4483f"/>', -36, -38, 72, 44],
     jendela: ['<path d="M827 299V197Q827 151 873 151Q919 151 919 197V299Z" fill="#8a6f4c"/><path d="M836 290V197Q836 160 873 160Q910 160 910 197V290Z" fill="#0b1230"/><circle cx="886" cy="204" r="10" fill="#fff3cf"/><path d="M836 290v-20q14-24 30-8q16-30 44-6v34z" fill="#070c20"/><path d="M910 166L938 154V304L910 292Z" fill="#6e7bb0" stroke="#8a6f4c" stroke-width="5" stroke-linejoin="round"/>', 820, 144, 126, 166],
   };
 })();
