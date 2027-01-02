@@ -16,10 +16,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 :focus-visible { outline: 3px solid var(--lampu); outline-offset: 3px; border-radius: 10px; }
 #app { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(120% 70% at 78% 8%, #3b4a8c 0, #232d63 34%, #131a3e 72%); }
 #bintang, #iris, #jam { position: absolute; inset: 0; pointer-events: none; } #bintang { width: 100%; height: 100%; }
-#panggung { position: absolute; inset: 72px 0 132px; } #layar { width: 100%; height: 100%; overflow: visible; display: block; }
-#dunia { transform-origin: 0 0; transition: transform .75s cubic-bezier(.45, .05, .25, 1); }
-.kapur { font-family: var(--tangan); font-weight: 700; fill: #f3efe2; } .poin { transition: fill .25s; } .poin.turun { fill: #ff8f83; } .nama { font: 700 29px var(--judul); }
-.coret { transition: opacity .3s, transform .3s; } .coret.hapus { opacity: .1; }
+#panggung { position: absolute; inset: 72px 0 132px; } #dunia { position: absolute; left: 0; top: 0; width: 1000px; height: 1040px; transform-origin: 0 0; transition: transform .75s cubic-bezier(.45, .05, .25, 1); will-change: transform; } #dunia canvas { position: absolute; display: block; }
+.papan { position: absolute; left: 262px; width: 300px; height: 130px; color: #f3efe2; font-family: var(--tangan); font-weight: 700; } .papan b { position: absolute; left: 20px; top: 5px; font-size: 40px; line-height: 56px; white-space: nowrap; } .poin { position: absolute; right: 14px; top: 62px; font: 700 72px/70px var(--tangan); } .poin.turun { color: #ff8f83; }
+.coret { position: absolute; top: 72px; width: 4px; height: 41px; border-radius: 2px; background: #f3efe2; transform: rotate(2deg); } .coret.miring { top: 72px; transform: rotate(56deg); } .coret.hapus { opacity: .1; } .milik { position: absolute; left: 590px; top: 694px; width: 120px; text-align: center; font: 700 25px var(--tangan); color: #f3efe2; }
+.meja { position: absolute; width: 0; } .meja span { position: absolute; left: -60px; width: 120px; top: -43px; text-align: center; font: 700 29px/36px var(--judul); color: #3a2a16; } .meja.satu span { color: #f5d9a6; } .meja.aku span { color: #fff; } .meja.aku::after { content: ""; position: absolute; left: -38px; top: -9px; width: 76px; height: 5px; border-radius: 3px; background: var(--merah); }
 
 /* di dalam kepala Noah */
 #iris { opacity: 0; transition: opacity .7s; background: radial-gradient(75% 62% at 50% 42%, #7fb2ff00 52%, #6fa0ff38 76%, #0b1234f2 100%), linear-gradient(#4d7be030, #4d7be030); }
@@ -49,14 +49,13 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .catatan p { font: 400 23px/36px var(--tangan); } .catatan p + p { margin-top: 36px; } .catatan .kecil { font-size: 18px; color: #6b6a80; } .akhir .kaki { display: grid; justify-items: center; gap: 16px; margin-top: 26px; text-align: center; font-size: 19px; max-width: 36ch; }
 
 /* tokoh */
-.sosok { transition: transform linear; } .sosok .l, .sosok .kaki { transform-origin: 0 0; transition: transform .22s; } .sosok .kiri { transform: rotate(8deg); } .sosok .kanan { transform: rotate(-8deg); }
+.sosok { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: transform linear; } .sosok div { position: absolute; width: 0; height: 0; } .sosok .l, .sosok .kaki { transform-origin: 0 0; transition: transform .22s; } .sosok .bayang { left: -34px; top: -5px; width: 68px; height: 14px; border-radius: 50%; background: #0000002e; } .sosok .kiri { transform: rotate(8deg); } .sosok .kanan { transform: rotate(-8deg); }
 .angkat .kiri { transform: rotate(150deg); } .angkat .kanan { transform: rotate(-150deg); } .tunjuk .kanan { transform: rotate(-88deg); } .tunjukkiri .kiri { transform: rotate(88deg); } .pegang .kanan { transform: rotate(-120deg); } .tutupmulut .kanan { transform: rotate(155deg); } .gemetar .tubuh { animation: gemetar .09s infinite alternate; } .ketuk .kanan { animation: ketuk .16s 2; }
 .jalan .k1 { animation: langkah .3s infinite alternate ease-in-out; } .jalan .k2 { animation: langkah .3s infinite alternate-reverse ease-in-out; } .jalan .tubuh { animation: naik .15s infinite alternate; } .bicara .kepala { animation: angguk .16s infinite alternate; }
 @keyframes langkah { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } } @keyframes naik { to { transform: translateY(-5px); } } @keyframes angguk { to { transform: translateY(-4px); } } @keyframes gemetar { to { transform: translateX(3px); } } @keyframes ketuk { 50% { transform: rotate(-24deg); } }
-.mata { transform-box: fill-box; transform-origin: center; animation: kedip 5s infinite; } @keyframes kedip { 0%, 96%, 100% { transform: none; } 98% { transform: scaleY(.1); } }
-.kata { animation: letup .18s cubic-bezier(.2, 1.8, .4, 1); transform-box: fill-box; transform-origin: center; } @keyframes letup { from { opacity: 0; transform: scale(.4); } } .kurang { animation: terbang .9s forwards; } @keyframes terbang { to { transform: translateY(-70px); opacity: 0; } }
-.sorot { cursor: pointer; } .sorot .cincin { fill: #ffcb6618; stroke: var(--lampu); stroke-width: 6; stroke-dasharray: 16 13; stroke-linecap: round; animation: kelap 1.5s infinite alternate ease-in-out; } .sorot.pilih .cincin { stroke-dasharray: none; stroke-width: 9; fill: #ffcb6633; } @keyframes kelap { from { stroke-opacity: .45; } to { stroke-opacity: 1; } }
-#rak { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .35s cubic-bezier(.6, 0, 1, .6); } #rak.jatuh { transform: rotate(-78deg); } .guncang { animation: guncang .3s; } @keyframes guncang { 25% { transform: translate(7px, 5px); } 75% { transform: translate(-7px, -4px); } }
+.gelembung { position: absolute; padding: 6px 20px; border-radius: 22px; background: #fffdf4; color: #1b1a2e; font: 800 33px/52px var(--judul); white-space: nowrap; } .gelembung .ukuran { visibility: hidden; } #kalimat { position: absolute; inset: 6px 0; text-align: center; } .ekor { position: absolute; width: 28px; height: 28px; background: #fffdf4; transform: rotate(45deg); border-radius: 4px; } .kurang { position: absolute; font: 700 44px/1 var(--tangan); color: #ff8f83; animation: terbang .9s forwards; } @keyframes terbang { to { transform: translateY(-70px); opacity: 0; } }
+.sorot { position: absolute; border-radius: 50%; border: 6px dashed var(--lampu); background: #ffcb6618; animation: kelap 1.5s infinite alternate ease-in-out; } .sorot.pilih { border-style: solid; border-width: 9px; background: #ffcb6633; animation: none; } @keyframes kelap { from { opacity: .5; } to { opacity: 1; } }
+#rak { transform-origin: 8% 97%; transition: transform .35s cubic-bezier(.6, 0, 1, .6); } #rak.jatuh { transform: rotate(-78deg); } .guncang { animation: guncang .3s; } @keyframes guncang { 25% { transform: translate(7px, 5px); } 75% { transform: translate(-7px, -4px); } }
 
 @media (min-width: 900px) and (min-height: 480px) {
   #garis { margin: 0 auto 0 calc(5vw - 16px); max-width: 28vw; } #panggung { inset: 84px 0 44px 36vw; } #bawah { inset: 0 auto 0 0; width: 40vw; min-height: 0; padding: 120px 30px 60px 5vw; align-items: flex-start; justify-content: center; gap: 24px; background: linear-gradient(90deg, #0c1230f0 46%, #0c123000); } #teks { text-align: left; place-content: center start; font-size: 27px; max-width: 24ch; } #teks.hati { font-size: 30px; } #aksi { justify-content: flex-start; gap: 18px 12px; max-width: 420px; } .benda { width: 90px; max-width: none; font-size: 17px; } .benda i { width: 82px; height: 82px; }
@@ -66,12 +65,12 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   #atas { padding: 6px 14px 16px; } #panggung { inset: 50px 0 8px 46vw; } #bawah { inset: 0 auto 0 0; width: 48vw; min-height: 0; padding: 56px 12px 10px 18px; align-items: flex-start; justify-content: center; gap: 9px; background: linear-gradient(90deg, #0c1230f0 62%, #0c123000); } #teks { text-align: left; place-content: center start; font-size: 17px; min-height: 2lh; } #teks.hati { font-size: 18px; } #aksi { justify-content: flex-start; gap: 7px; } .benda { width: 66px; font-size: 13px; } .benda i { width: 52px; height: 52px; margin-bottom: 3px; } .utama, .lain { min-height: 46px; padding: 8px 20px; font-size: 16px; } #skor { text-align: left; } #skor b { font-size: 46px; } #skor span { font-size: 21px; }
   .judul { align-self: center; padding: 10px 0 10px 24px; width: 52vw; background: none; } .judul h1 { font-size: 64px; } .judul p { font-size: 18px; margin: 9px 0 13px; } #tutup.awal { background: linear-gradient(90deg, #0c1230f5 36%, #0c123000 78%); } .akhir { grid-template-columns: auto 1fr; gap: 20px; } .catatan { padding: 34px 20px 16px 58px; width: 350px; } .catatan p { font-size: 18px; } .catatan p + p { margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { #dunia { transition: none; } .sorot .cincin, .gemetar .tubuh, .guncang, .bicara .kepala { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { #dunia { transition: none; } .sorot, .gemetar .tubuh, .guncang, .bicara .kepala { animation: none !important; } }
 </style>
 </head>
 <body>
 <div id="app">
-  <svg id="bintang" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 800" aria-hidden="true"></svg>
+  <canvas id="bintang" aria-hidden="true"></canvas>
   <div id="panggung"></div>
   <div id="iris"></div>
   <div id="jam"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#f7f1e1" stroke-width="7"/><g stroke="#f7f1e1" stroke-width="6" stroke-linecap="round"><path d="M100 24v10M176 100h-10M100 176v-10M24 100h10"/><path class="jarum" d="M100 100V40"/><path class="jarum pendek" stroke="#ffcb66" stroke-width="9" d="M100 100L66 80"/></g></svg></div>
@@ -79,9 +78,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   <div id="bawah"><div id="skor"></div><div id="teks" aria-live="polite"></div><div id="aksi"></div></div>
   <div id="tutup" hidden></div>
 </div>
-<script src="../tokoh.js?v=d4dc4ed0"></script>
-<script src="gedung.js?v=d4dc4ed0"></script>
-<script src="rencana.js?v=d4dc4ed0"></script>
-<script src="main.js?v=d4dc4ed0"></script>
+<script src="../tokoh.js?v=4d8e37ca"></script>
+<script src="gedung.js?v=4d8e37ca"></script>
+<script src="rencana.js?v=4d8e37ca"></script>
+<script src="main.js?v=4d8e37ca"></script>
 </body>
 </html>
